@@ -606,3 +606,7 @@ tr.is-unread .msg-open__subject { color: var(--blue); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+.membership-card { padding: 24px; margin: 20px 0; border: 1px solid var(--border); border-radius: 12px; }
+.membership-card textarea { display: block; width: 100%; margin: 8px 0 16px; }
+.membership-card .actions { display: flex; flex-wrap: wrap; gap: 8px; }

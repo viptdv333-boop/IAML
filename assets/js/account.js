@@ -72,7 +72,7 @@
         workplace: form.elements.workplace.value.trim()
       };
       var first = null;
-      ["first_name", "last_name", "workplace"].forEach(function (k) {
+      ["first_name", "last_name"].forEach(function (k) {
         var c = form.elements[k];
         if (!data[k]) { ui.fieldError(form, c, t("{field} is required", { field: ui.fieldLabel(form, c) })); if (!first) first = c; }
       });

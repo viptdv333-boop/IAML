@@ -64,9 +64,6 @@
             '<div class="field"><label for="authRegFirst">' + esc(t("First name")) + '</label><input id="authRegFirst" type="text" name="first_name" autocomplete="given-name" maxlength="80" required/></div>' +
             '<div class="field"><label for="authRegLast">' + esc(t("Last name")) + '</label><input id="authRegLast" type="text" name="last_name" autocomplete="family-name" maxlength="80" required/></div>' +
           '</div>' +
-          '<div class="field"><label for="authRegWork">' + esc(t("Place of work")) + '</label>' +
-            '<input id="authRegWork" type="text" name="workplace" autocomplete="organization" maxlength="200" placeholder="' + esc(t("University / institution")) + '" aria-describedby="authRegWorkHint" required/>' +
-            '<p class="field-hint" id="authRegWorkHint">' + esc(t("Visible to administrators only.")) + '</p></div>' +
           '<div class="field"><label for="authRegEmail">' + esc(t("Email")) + '</label><input id="authRegEmail" type="email" name="email" autocomplete="email" required/></div>' +
           pwField("authRegPw", "password", esc(t("Password")), "new-password", esc(t("At least 8 characters."))) +
           '<div class="hp" aria-hidden="true"><label for="authRegWebsite">Website</label><input id="authRegWebsite" type="text" name="website" tabindex="-1" autocomplete="off"/></div>' +
@@ -291,7 +288,6 @@
     var body = {
       first_name: value(form, "first_name").trim(),
       last_name: value(form, "last_name").trim(),
-      workplace: value(form, "workplace").trim(),
       email: value(form, "email").trim(),
       password: value(form, "password"),
       website: value(form, "website")   // honeypot — real users never fill it
@@ -321,7 +317,10 @@
     }
     busy(form, true);
     IAML.api.post("/auth/verify", { email: state.email, code: code, password: state.secret }).then(
-      function (res) { success(res.user, t("Your e-mail is confirmed — welcome, {name}.", { name: res.user.first_name || t("member") })); },
+      function (res) {
+        success(res.user, t("Your e-mail is confirmed — welcome, {name}.", { name: res.user.first_name || t("member") }));
+        window.location.href = "account.html";
+      },
       function (err) { fail(form, err); }
     ).then(function () { busy(form, false); });
   }

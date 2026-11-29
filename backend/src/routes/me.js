@@ -26,7 +26,7 @@ const DEFAULT_PREFS = {
 const PROFILE = {
   first_name: v.name(),
   last_name: v.name(),
-  workplace: v.str({ max: 200 }),
+  workplace: v.str({ max: 200 }).optional(''),
   lang: v.enum(['en', 'mn']),
 };
 const PASSWORD = { current_password: v.str({ min: 1, max: 128, trim: false }), new_password: passwordRule() };

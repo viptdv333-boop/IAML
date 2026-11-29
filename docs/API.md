@@ -290,3 +290,15 @@ CLI (run inside the app container or `cd backend`): `npm run migrate`, `npm run 
 `npm run seed:demo` (sample news/events/discuss — never in production),
 `npm run admin:create -- --email a@b.org --first Ada --last Lovelace [--workplace "…"] [--password …]` (prints a generated password if none given;
 promotes the account if the e-mail already exists).
+
+
+## Organization membership
+
+Verified registered users submit a questionnaire from My account. Registration accepts an omitted workplace as an empty string. Password authentication and email confirmation apply.
+
+- `GET /api/me/membership` returns `{application: null | Application}` for the current user.
+- `POST /api/me/membership` accepts `first_name`, `last_name`, `birth_date` (YYYY-MM-DD, 1900 onward, through today), `education` (free text, up to 5000 characters), `has_degree` (boolean), `degree` (up to 500 characters, required when has_degree is true), and `work_history` (free text with years, up to 10000 characters). Returns 201. Pending and approved applications reject duplicate submissions with 409. Declined applicants may submit a revised application.
+- `GET /api/admin/membership?limit=30&offset=0` lists applications with email addresses, pending first. Administrator access required. Returns `{items, total}`.
+- `POST /api/admin/membership/:id/review` accepts `status` (approved or rejected) and optional `review_note` (up to 2000 characters, visible to the applicant). Reviews only pending applications, atomically, with an audit entry. Repeated reviews return 409.
+
+Application fields additionally include id, status, review_note, submitted_at and reviewed_at. Approval records organization membership separately from the account role. It grants no administrative permissions. Applications appear under Participants → Membership applications. Account deletion deletes its application. Questionnaire data is private to its owner and administrators and is excluded from public participant endpoints.

@@ -202,6 +202,7 @@
   function participantsTabs(active) {
     return A.tabs([
       { label: "Participants", href: "#/participants", active: active === "people" },
+      { label: "Membership applications", href: "#/participants/membership", active: active === "membership" },
       { label: "Positions", href: "#/participants/positions", active: active === "positions" }
     ], "Participants sections");
   }
@@ -294,11 +295,12 @@
     label: "Participants", icon: "users", group: GROUP, order: 40,
     title: "Participants",
     mount: function (root, route) {
-      var which = route.sub[0] === "positions" ? "positions" : "people";
+      var which = ["positions", "membership"].indexOf(route.sub[0]) >= 0 ? route.sub[0] : "people";
       root.appendChild(A.pageHead("Participants", which === "positions"
         ? "Group headings on the Participants page. Rename and reorder them here."
         : "The roster shown on the Participants page. Reorder people within their position."));
       root.appendChild(participantsTabs(which));
+      if (which === "membership") return A.membershipView(root);
       return which === "positions" ? positionsView(root) : peopleView(root);
     }
   });

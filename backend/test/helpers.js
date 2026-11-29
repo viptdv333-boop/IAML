@@ -19,7 +19,7 @@ if (!/test/i.test(dbName)) {
 
 export const PASSWORD = 'CorrectHorse9!';
 const TABLES = [
-  'users', 'sessions', 'email_codes', 'auth_attempts', 'pages', 'menu_items', 'news', 'events', 'publications',
+  'membership_applications', 'users', 'sessions', 'email_codes', 'auth_attempts', 'pages', 'menu_items', 'news', 'events', 'publications',
   'positions', 'participants', 'discuss_threads', 'discuss_comments', 'reports', 'subscription_prefs', 'mail_outbox',
   'contact_messages', 'contact_recipients', 'contact_people', 'site_settings', 'link_categories', 'useful_links', 'audit_log',
 ];

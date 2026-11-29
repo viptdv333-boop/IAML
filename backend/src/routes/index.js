@@ -6,6 +6,7 @@ import me from './me.js';
 import discuss from './discuss.js';
 import unsubscribe from './unsubscribe.js';
 import admin from './admin/index.js';
+import membership from './membership.js';
 
 export default async function routes(app) {
   await app.register(health);
@@ -16,4 +17,5 @@ export default async function routes(app) {
   await app.register(discuss);
   await app.register(unsubscribe);
   await app.register(admin);
+  await app.register(membership);
 }

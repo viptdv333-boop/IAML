@@ -37,7 +37,7 @@ export function checkPasswordStrength(password, email) {
 const REGISTER = {
   first_name: v.name(),
   last_name: v.name(),
-  workplace: v.str({ max: 200 }),
+  workplace: v.str({ max: 200 }).optional(''),
   email: v.email(),
   password: passwordRule(),
   lang: v.enum(['en', 'mn']).optional('en'),

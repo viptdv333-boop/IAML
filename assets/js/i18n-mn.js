@@ -327,8 +327,6 @@
     "Password": "Нууц үг",
     "Forgot your password?": "Нууц үгээ мартсан уу?",
     "Create your account": "Бүртгэлээ үүсгэнэ үү",
-    "University / institution": "Их сургууль / байгууллага",
-    "Visible to administrators only.": "Зөвхөн администраторуудад харагдана.",
     "At least 8 characters.": "Хамгийн багадаа 8 тэмдэгт.",
     "Your name and avatar are shown publicly in Discuss. Place of work is visible only to admins. See our <a href=\"privacy.html\">Privacy Policy</a>.": "Таны нэр, зураг Хэлэлцүүлэгт олон нийтэд харагдана. Ажлын газрыг зөвхөн админууд харна. Манай <a href=\"privacy.html\">Нууцлалын бодлогыг</a> үзнэ үү.",
     "Create account": "Бүртгэл үүсгэх",
@@ -479,6 +477,19 @@
     "Every e-mail from Mongolist includes an unsubscribe link, so you can opt out at any time.": "Mongolist-ийн имэйл бүрд захиалга цуцлах холбоос байдаг тул хэдийд ч гарч болно.",
     "We couldn’t load your preferences. {reason}": "Таны тохиргоог ачаалж чадсангүй. {reason}",
     "Preferences saved.": "Тохиргоо хадгалагдлаа.",
-    "Your Mongolist preferences are saved.": "Таны Mongolist тохиргоо хадгалагдлаа."
+    "Your Mongolist preferences are saved.": "Таны Mongolist тохиргоо хадгалагдлаа.",
+    "Organization membership": "Байгууллагын гишүүнчлэл",
+    "Application under review": "Өргөдлийг хянаж байна",
+    "Membership approved": "Гишүүнчлэлийг зөвшөөрсөн",
+    "Application declined": "Өргөдлийг татгалзсан",
+    "Date of birth": "Төрсөн огноо",
+    "Education (free text)": "Боловсрол (чөлөөт хэлбэрээр)",
+    "I hold an academic degree": "Би эрдмийн зэрэгтэй",
+    "Academic degree": "Эрдмийн зэрэг",
+    "Employment history by year": "Ажилласан байгууллагууд (оноор)",
+    "For each workplace, enter the years, organization and position. Include current employment.": "Ажилласан байгууллага бүрийн он, байгууллагын нэр, албан тушаалыг бичнэ үү. Одоогийн ажлаа оруулна уу.",
+    "This questionnaire is visible only to you and administrators.": "Энэ анкет зөвхөн танд болон администраторуудад харагдана.",
+    "Submit membership application": "Гишүүнчлэлийн өргөдөл илгээх",
+    "Membership applications include your date of birth, education, academic degree and employment history. Administrators use this information to review your application.": "Гишүүнчлэлийн өргөдөлд таны төрсөн огноо, боловсрол, эрдмийн зэрэг, ажилласан түүх орно. Администраторууд эдгээр мэдээллийг өргөдлийг хянахад ашиглана."
   });
 })();
