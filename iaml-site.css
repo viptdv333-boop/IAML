@@ -1513,3 +1513,8 @@ html[data-i18n-pending] body { visibility: hidden; animation: i18nReveal .01s li
 
 .membership-form { display: grid; gap: 20px; }
 .membership-form input[type="checkbox"] { width: auto; margin-right: 8px; accent-color: var(--blue); }
+
+.membership-history { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.membership-history legend { padding: 0 8px; font-weight: 600; }
+.membership-history__rows, .membership-history__row { display: grid; gap: 16px; }
+.membership-history__row { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }

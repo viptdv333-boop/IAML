@@ -487,9 +487,18 @@
     "I hold an academic degree": "Би эрдмийн зэрэгтэй",
     "Academic degree": "Эрдмийн зэрэг",
     "Employment history by year": "Ажилласан байгууллагууд (оноор)",
-    "For each workplace, enter the years, organization and position. Include current employment.": "Ажилласан байгууллага бүрийн он, байгууллагын нэр, албан тушаалыг бичнэ үү. Одоогийн ажлаа оруулна уу.",
     "This questionnaire is visible only to you and administrators.": "Энэ анкет зөвхөн танд болон администраторуудад харагдана.",
     "Submit membership application": "Гишүүнчлэлийн өргөдөл илгээх",
-    "Membership applications include your date of birth, education, academic degree and employment history. Administrators use this information to review your application.": "Гишүүнчлэлийн өргөдөлд таны төрсөн огноо, боловсрол, эрдмийн зэрэг, ажилласан түүх орно. Администраторууд эдгээр мэдээллийг өргөдлийг хянахад ашиглана."
+    "Membership applications include your date of birth, education, academic degree and employment history. Administrators use this information to review your application.": "Гишүүнчлэлийн өргөдөлд таны төрсөн огноо, боловсрол, эрдмийн зэрэг, ажилласан түүх орно. Администраторууд эдгээр мэдээллийг өргөдлийг хянахад ашиглана.",
+    "Places of study": "Суралцсан байгууллагууд",
+    "Educational institution": "Сургалтын байгууллага",
+    "Start year": "Эхэлсэн он",
+    "End year": "Дууссан он",
+    "To present": "Одоог хүртэл",
+    "Remove place": "Байгууллагыг хасах",
+    "Add place": "Байгууллага нэмэх",
+    "Organization": "Байгууллага",
+    "Position and work details": "Албан тушаал, ажлын дэлгэрэнгүй",
+    "Previously submitted text": "Өмнө илгээсэн мэдээлэл"
   });
 })();

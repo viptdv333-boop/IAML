@@ -35,7 +35,73 @@
       var birth = field("birth_date", t("Date of birth"), "date");
       birth.min = "1900-01-01";
       birth.max = new Date().toISOString().slice(0, 10);
-      field("education", t("Education (free text)"), "textarea", 5000);
+      function history(key, title, nameLabel, detailsLabel, legacy) {
+        var group = el("fieldset", { "class": "membership-history" }, el("legend", {}, title));
+        var rows = el("div", { "class": "membership-history__rows" });
+        var entries = [], count = 0;
+        if (!data[key] && legacy) group.appendChild(el("p", { "class": "field-hint" }, t("Previously submitted text"), ": ", legacy));
+        group.appendChild(rows);
+        function add(value) {
+          value = value || {};
+          var prefix = key + "-" + (++count);
+          var row = el("div", { "class": "membership-history__row" });
+          function input(keyName, label, type, max) {
+            var id = prefix + "-" + keyName;
+            var control = el(type === "textarea" ? "textarea" : "input", {
+              id: id, type: type === "textarea" ? null : type, name: id, maxlength: max || null,
+              rows: type === "textarea" ? 3 : null
+            });
+            control.value = value[keyName] == null ? "" : value[keyName];
+            row.appendChild(el("div", { "class": "field" }, el("label", { "for": id }, label), control));
+            return control;
+          }
+          var name = input("name", nameLabel, "text", 300);
+          name.required = true;
+          var start = input("start_year", t("Start year"), "number");
+          var end = input("end_year", t("End year"), "number");
+          start.required = true;
+          start.min = end.min = "1900";
+          start.max = end.max = String(new Date().getUTCFullYear());
+          var currentId = prefix + "-current";
+          var current = el("input", { id: currentId, type: "checkbox" });
+          current.checked = value.end_year == null && value.start_year != null;
+          row.appendChild(el("label", { "for": currentId }, current, t("To present")));
+          function years() {
+            end.disabled = current.checked;
+            end.required = !current.checked;
+            if (current.checked) end.value = "";
+            end.min = start.value || "1900";
+          }
+          current.addEventListener("change", years);
+          start.addEventListener("input", years);
+          years();
+          var details = input("details", detailsLabel, "textarea", 2000);
+          var remove = el("button", { type: "button", "class": "btn btn--o" }, t("Remove place"));
+          var entry = { row: row, remove: remove, read: function () {
+            return { name: name.value.trim(), start_year: Number(start.value), end_year: current.checked ? null : Number(end.value), details: details.value.trim() };
+          } };
+          remove.addEventListener("click", function () {
+            entries.splice(entries.indexOf(entry), 1);
+            row.remove();
+            refresh();
+          });
+          row.appendChild(remove);
+          rows.appendChild(row);
+          entries.push(entry);
+          refresh();
+        }
+        var addButton = el("button", { type: "button", "class": "btn btn--o" }, t("Add place"));
+        function refresh() {
+          entries.forEach(function (entry) { entry.remove.disabled = entries.length === 1; });
+          addButton.disabled = entries.length >= 30;
+        }
+        addButton.addEventListener("click", function () { add(); entries[entries.length - 1].row.querySelector("input").focus(); });
+        group.appendChild(addButton);
+        (data[key] && data[key].length ? data[key] : [{}]).forEach(add);
+        form.appendChild(group);
+        return function () { return entries.map(function (entry) { return entry.read(); }); };
+      }
+      var education = history("education_entries", t("Places of study"), t("Educational institution"), t("Education (free text)"), data.education);
       var hasDegree = el("input", { type: "checkbox", name: "has_degree", id: "membership-has-degree" });
       hasDegree.checked = !!data.has_degree;
       form.appendChild(el("div", { "class": "field" }, el("label", { "for": "membership-has-degree" }, hasDegree, t("I hold an academic degree"))));
@@ -47,8 +113,7 @@
       }
       hasDegree.addEventListener("change", toggleDegree);
       toggleDegree();
-      var work = field("work_history", t("Employment history by year"), "textarea", 10000);
-      work.placeholder = t("For each workplace, enter the years, organization and position. Include current employment.");
+      var work = history("work_entries", t("Employment history by year"), t("Organization"), t("Position and work details"), data.work_history);
       form.appendChild(el("p", { "class": "field-hint" }, t("This questionnaire is visible only to you and administrators.")));
       var button = el("button", { type: "submit", "class": "btn btn--p" }, t("Submit membership application"));
       var message = el("p", { "class": "cform__msg", "aria-live": "polite" });
@@ -58,7 +123,9 @@
         event.preventDefault();
         if (button.disabled || !form.reportValidity()) return;
         var request = {}, token = generation;
-        ["first_name", "last_name", "birth_date", "education", "degree", "work_history"].forEach(function (key) { request[key] = form.elements[key].value.trim(); });
+        ["first_name", "last_name", "birth_date", "degree"].forEach(function (key) { request[key] = form.elements[key].value.trim(); });
+        request.education_entries = education();
+        request.work_entries = work();
         request.has_degree = hasDegree.checked;
         ui.busy(button, true);
         I.api.post("/me/membership", request).then(function (res) {
