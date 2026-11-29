@@ -160,7 +160,11 @@ describe('static site serving (allow-list)', () => {
 
     const robots = await c.get('/robots.txt');
     assert.match(robots.text, /Sitemap: http:\/\/localhost:3000\/sitemap\.xml/);
-    assert.match(robots.text, /Disallow: \/admin\.html/);
+    assert.match(robots.text, /Disallow: \/api\//);
+    assert.doesNotMatch(robots.text, /Disallow: \/admin\.html/);
+    assert.equal((await c.get('/admin.html')).headers['x-robots-tag'], 'noindex');
+    assert.match(home.text, /rel="canonical" href="http:\/\/localhost:3000\/"/);
+    assert.doesNotMatch(home.text, /github\.io/);
     const sitemap = await c.get('/sitemap.xml');
     assert.match(sitemap.text, /<loc>http:\/\/localhost:3000\/<\/loc>/);
     assert.match(sitemap.text, /useful-links\.html/);
@@ -172,6 +176,20 @@ describe('static site serving (allow-list)', () => {
     await ctx.db.query(`insert into pages (slug, title, body) values ('history', 'History', 'x')`);
     const r = await client(ctx.app).get('/sitemap.xml');
     assert.match(r.text, /page\.html\?slug=history/);
+  });
+
+  test('SEO uses canonical URLs and escapes custom page metadata', async () => {
+    await ctx.db.query(`insert into pages (slug, title, body) values ('history', 'History & "sources"', '<script>example</script>')`);
+    const c = client(ctx.app);
+    const redirect = await c.get('/index.html?lang=mn');
+    assert.equal(redirect.status, 301);
+    assert.equal(redirect.headers.location, '/?lang=mn');
+    const page = await c.get('/page.html?slug=history&utm_source=test');
+    assert.equal(page.status, 200);
+    assert.match(page.text, /<title>History &amp; &quot;sources&quot; — IAML<\/title>/);
+    assert.match(page.text, /rel="canonical" href="http:\/\/localhost:3000\/page.html\?slug=history"/);
+    assert.doesNotMatch(page.text, /content="<script>/);
+    assert.equal((await c.get('/page.html?slug=missing')).status, 404);
   });
 
   test('everything outside the allow-list is 404 — source, config, git, docs, drafts, traversal', async () => {

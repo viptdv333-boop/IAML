@@ -15,6 +15,7 @@ const isFile = async (p) => {
 };
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.ico', '.woff', '.woff2']);
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function cacheControlFor(urlPath) {
   if (AVATAR_PATH.test(urlPath)) return 'public, max-age=31536000, immutable'; // random file names, never overwritten
@@ -65,7 +66,7 @@ export default async function staticPlugin(app) {
     // generated files (so they follow SITE_URL instead of the GitHub Pages draft URL)
     if (decoded === '/robots.txt') {
       return reply.type('text/plain; charset=utf-8').header('Cache-Control', 'public, max-age=3600').send(
-        `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /account.html\nDisallow: /api/\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`,
+        `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`,
       );
     }
     if (decoded === '/sitemap.xml') {
@@ -109,6 +110,30 @@ export default async function staticPlugin(app) {
     if (!(await isFile(path.join(config.staticDir, rel)))) return sendHtml404(reply);
 
     reply.header('Cache-Control', cacheControlFor(`/${rel}`));
+    if (rel === 'index.html' && decoded === '/index.html') {
+      const search = new URL(req.url, config.siteUrl).search;
+      return reply.redirect(`/${search}`, 301);
+    }
+    if (rel.endsWith('.html')) {
+      let html = (await readFile(path.join(config.staticDir, rel), 'utf8'))
+        .replaceAll('https://iaml.science', escapeHtml(config.siteUrl));
+      if (['admin.html', 'account.html', '404.html'].includes(rel)) {
+        reply.header('X-Robots-Tag', 'noindex');
+      }
+      if (rel === 'page.html') {
+        const slug = new URL(req.url, config.siteUrl).searchParams.get('slug')?.toLowerCase();
+        const page = slug && /^[a-z0-9-]{1,60}$/.test(slug)
+          ? await db.one('select title, body from pages where slug = $1 and is_published', [slug]) : null;
+        if (!page) return sendHtml404(reply);
+        const title = escapeHtml(`${page.title} — IAML`);
+        const description = escapeHtml(page.body.replace(/[#*`\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160));
+        const canonical = escapeHtml(`${config.siteUrl}/page.html?slug=${encodeURIComponent(slug)}`);
+        html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
+          .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${description}"/>`)
+          .replace('</head>', `<link rel="canonical" href="${canonical}"/><meta property="og:title" content="${title}"/><meta property="og:description" content="${description}"/><meta property="og:url" content="${canonical}"/><meta property="og:type" content="website"/></head>`);
+      }
+      return reply.type('text/html; charset=utf-8').send(html);
+    }
     return reply.sendFile(rel);
   });
 }

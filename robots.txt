@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://viptdv333-boop.github.io/IAML/sitemap.xml
+Sitemap: https://iaml.science/sitemap.xml
