@@ -174,7 +174,8 @@ describe('registration + e-mail confirmation', () => {
     const r = await c.post('/api/auth/register', { first_name: '', last_name: 'X', workplace: '', email: 'not-an-email', password: 'short' });
     assert.equal(r.status, 400);
     assert.equal(r.body.error.code, 'validation_error');
-    for (const f of ['first_name', 'workplace', 'email', 'password']) assert.ok(r.body.error.fields[f], `field ${f}`);
+    for (const f of ['first_name', 'email', 'password']) assert.ok(r.body.error.fields[f], `field ${f}`);
+    assert.equal(r.body.error.fields.workplace, undefined);
     const weak = await c.post('/api/auth/register', reg({ password: 'password123' }));
     assert.equal(weak.status, 400);
     assert.ok(weak.body.error.fields.password);
@@ -385,7 +386,7 @@ describe('CSRF and request hygiene', () => {
     assert.equal(api.headers['cache-control'], 'no-store');
     assert.equal(api.headers['x-content-type-options'], 'nosniff');
     assert.equal(api.headers['x-frame-options'], 'DENY');
-    const html = await c.get('/index.html');
+    const html = await c.get('/');
     assert.equal(html.status, 200);
     assert.match(html.headers['content-security-policy'], /script-src 'self'/);
     assert.match(html.headers['content-security-policy'], /frame-ancestors 'none'/);
