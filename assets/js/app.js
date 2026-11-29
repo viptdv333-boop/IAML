@@ -247,9 +247,7 @@
     document.body.insertBefore(svg, document.body.firstChild);
   }
 
-  /* English | Монгол — the full language names, each in its own language (never translated). Two copies: one in the bar
-     (left, right after the seal), one as the first item of the burger menu (shown instead of the bar copy when the bar has
-     no room: body.nav-lang-menu, see fitNav). */
+  /* English | Монгол stays visible in the header, including when the navigation menu is closed. */
   function langSwitch(extraClass) {
     var i18n = window.IAML.i18n;
     if (!i18n || typeof i18n.setLang !== "function") return null;
@@ -270,8 +268,6 @@
     if (!mount) return;
     var page = document.body.getAttribute("data-page") || "";
     clear(mount);
-    var menuSwitch = langSwitch("langsw--menu");
-    if (menuSwitch) mount.appendChild(menuSwitch);
     MENU.forEach(function (m) {
       var on = isActive(m, page);
       mount.appendChild(el("a", {
@@ -290,17 +286,10 @@
     var inner = document.querySelector(".nav__in");
     if (!inner) return;
     var cl = document.body.classList;
-    cl.remove("nav-compact", "nav-collapsed", "nav-lang-menu");
+    cl.remove("nav-compact", "nav-collapsed");
     function over() { return inner.scrollWidth > inner.clientWidth + 1; }
     if (window.innerWidth <= 1000) {             // the stylesheet shows the burger menu there
-      if (!over()) return;
-      if (window.innerWidth > 600) {             // tablets: the association name gives way first (on phones it stays)
-        cl.add("nav-compact");
-        if (!over()) return;
-        cl.remove("nav-compact");
-      }
-      cl.add("nav-lang-menu");                   // still no room: the language switcher moves from the bar into the burger menu
-      if (over()) cl.add("nav-compact");         // phones with a long (Mongolian) name: seal only, so the burger is never pushed off-screen
+      if (over()) cl.add("nav-compact");
       return;
     }
     if (!over()) return;

@@ -1462,12 +1462,16 @@ html[data-i18n-pending] body { visibility: hidden; animation: i18nReveal .01s li
 [data-theme="dark"] .langsw__btn.is-current, [data-theme="dark"] .langsw__btn.is-current:hover { background: var(--sky); }
 .langsw__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* the copy in the burger menu exists for phones and tablets: shown only when app.js (fitNav) finds no room for the one in the bar */
-.nav__links > .langsw--menu { display: none; }
-@media (max-width: 1000px) {
-  body.nav-lang-menu .langsw--bar { display: none; }
-  body.nav-lang-menu .nav__links.open > .langsw--menu { display: inline-flex; align-self: flex-start; margin: 0 0 4px; }
+@media (max-width: 600px) {
+  .nav__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 72px 40px; gap: 0 10px; height: 124px; padding-bottom: 12px; }
+  .nav__left { display: contents; }
+  .nav__brand { grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; }
+  .nav__brand-text { min-width: 0; overflow: hidden; }
+  .nav__brand-text span { overflow: hidden; text-overflow: ellipsis; }
+  .nav__ctrls { grid-column: 2; grid-row: 1; }
+  .langsw--bar { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .nav__links.open { top: 124px; max-height: calc(100dvh - 124px); }
 }
-@media (max-width: 600px) { .nav__left { gap: 10px; } }
 /* Cyrillic labels are longer: slightly smaller menu type and tighter gaps keep the nine entries inline next to the wider switcher */
 @media (min-width: 1001px) {
   :lang(mn) .nav__links { gap: clamp(10px, 1vw, 24px); }
