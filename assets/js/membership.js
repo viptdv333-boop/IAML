@@ -18,7 +18,7 @@
         if (application.review_note) section.appendChild(el("p", {}, application.review_note));
         if (application.status !== "rejected") return;
       }
-      var form = el("form", { "class": "cform" });
+      var form = el("form", { "class": "cform membership-form" });
       var data = application || user;
       function field(name, label, type, max) {
         var id = "membership-" + name;

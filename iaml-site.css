@@ -1510,3 +1510,6 @@ html[data-i18n-pending] body { visibility: hidden; animation: i18nReveal .01s li
 /* longer words: let buttons and tags wrap instead of overflowing their boxes */
 :lang(mn) .btn { text-align: center; }
 :lang(mn) .carousel__pager, :lang(mn) .discuss__count { text-wrap: balance; }
+
+.membership-form { display: grid; gap: 20px; }
+.membership-form input[type="checkbox"] { width: auto; margin-right: 8px; accent-color: var(--blue); }
