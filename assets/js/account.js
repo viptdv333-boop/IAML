@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   IAML — member pages: My account · Mongolist subscriptions
+   IAML — member pages: My account · MongoList subscriptions
    Both need a log-in; they update live when somebody logs in / out
    (IAML.api.session.onChange) — no page reload.   docs/API.md §3
    Static mode (no backend): the gate + gated forms stay as they are.
@@ -156,7 +156,7 @@
       if (!IAML.isLive) return;
       IAML.dialog.form({
         title: t("Delete your account?"),
-        intro: t("This permanently deletes your account, your Mongolist subscriptions and your photo. Your Discuss posts stay, shown as “Deleted user”. This can’t be undone."),
+        intro: t("This permanently deletes your account, your MongoList subscriptions and your photo. Your Discuss posts stay, shown as “Deleted user”. This can’t be undone."),
         fields: [{ name: "password", type: "password", label: t("Your password"), help: t("Enter your password to confirm."), required: true, autocomplete: "current-password" }],
         submitLabel: t("Delete my account"), danger: true,
         onSubmit: function (v) { return IAML.api.del("/me", { password: v.password }); }
@@ -198,7 +198,7 @@
   ];
   var FREQS = [["instant", t("Instant")], ["daily", t("Daily digest")], ["weekly", t("Weekly digest")]];
 
-  function initMongolist() {
+  function initMongoList() {
     var box = $("mlistBox"), gate = $("mlistGate"), form = $("subForm");
     if (!box || !gate || !form) return;
     var shownId;
@@ -234,7 +234,7 @@
       TOPICS.forEach(function (tp) { form.appendChild(topicRow(tp, byTopic[tp.key] || { enabled: false, frequency: "daily" })); });
       form.appendChild(save);
       form.appendChild(msg);
-      form.appendChild(el("p", { "class": "sub-note" }, t("Every e-mail from Mongolist includes an unsubscribe link, so you can opt out at any time.")));
+      form.appendChild(el("p", { "class": "sub-note" }, t("Every e-mail from MongoList includes an unsubscribe link, so you can opt out at any time.")));
     }
 
     function load(u) {
@@ -279,7 +279,7 @@
         var hint = $("subHint");
         if (hint && res.configured) hint.hidden = true;
         ui.setStatus(msg, t("Preferences saved."), "ok");
-        IAML.toast(t("Your Mongolist preferences are saved."), "ok");
+        IAML.toast(t("Your MongoList preferences are saved."), "ok");
       }, function (err) {
         if (err && err.code === "unauthenticated") {
           IAML.api.session.me(true).then(null, function () {});
@@ -302,6 +302,6 @@
 
   IAML.ready(function () {
     try { if (page === "account") initAccount(); } catch (e) { if (window.console) console.error(e); }
-    try { if (page === "mongolist") initMongolist(); } catch (e) { if (window.console) console.error(e); }
+    try { if (page === "mongolist") initMongoList(); } catch (e) { if (window.console) console.error(e); }
   });
 })();

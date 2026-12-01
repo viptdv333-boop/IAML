@@ -42,8 +42,8 @@ const S = {
       topics: { news: 'News', events: 'Events', publications: 'Publications', participants: 'New participants', discuss: 'New discussions' },
       more: (n) => `…and ${n} more`,
       open: (title) => `Open ${title.toLowerCase()} →`,
-      textFooter: (unsub, manage) => `---\nYou receive this because you subscribed to Mongolist on the IAML website.\nUnsubscribe: ${unsub}\nChange topics and frequency: ${manage}\n`,
-      htmlFooter: (manage, unsub) => `You receive this because you subscribed to Mongolist. <a href="${h(manage)}" style="color:#64748b;">Change topics and frequency</a> · <a href="${h(unsub)}" style="color:#64748b;">Unsubscribe</a>`,
+      textFooter: (unsub, manage) => `---\nYou receive this because you subscribed to MongoList on the IAML website.\nUnsubscribe: ${unsub}\nChange topics and frequency: ${manage}\n`,
+      htmlFooter: (manage, unsub) => `You receive this because you subscribed to MongoList. <a href="${h(manage)}" style="color:#64748b;">Change topics and frequency</a> · <a href="${h(unsub)}" style="color:#64748b;">Unsubscribe</a>`,
       preheader: (n) => `${n} update${n === 1 ? '' : 's'} from IAML`,
       subjectDigest: (n) => `IAML digest: ${n} update${n === 1 ? '' : 's'}`,
       subjectInstant: (first) => `IAML: ${first ?? 'new on the website'}`,
@@ -86,8 +86,8 @@ const S = {
       topics: { news: 'Мэдээ', events: 'Арга хэмжээ', publications: 'Нийтлэлүүд', participants: 'Шинэ оролцогчид', discuss: 'Шинэ хэлэлцүүлгүүд' },
       more: (n) => `…мөн өөр ${n}`,
       open: (title) => `${title} хэсгийг нээх →`,
-      textFooter: (unsub, manage) => `---\nТа Mongolist-д бүртгүүлсэн тул энэ захидлыг хүлээн авч байна.\nЗахиалгаа цуцлах: ${unsub}\nСэдэв, давтамжаа өөрчлөх: ${manage}\n`,
-      htmlFooter: (manage, unsub) => `Та Mongolist-д бүртгүүлсэн тул энэ захидлыг хүлээн авч байна. <a href="${h(manage)}" style="color:#64748b;">Сэдэв, давтамжаа өөрчлөх</a> · <a href="${h(unsub)}" style="color:#64748b;">Захиалгаа цуцлах</a>`,
+      textFooter: (unsub, manage) => `---\nТа MongoList-д бүртгүүлсэн тул энэ захидлыг хүлээн авч байна.\nЗахиалгаа цуцлах: ${unsub}\nСэдэв, давтамжаа өөрчлөх: ${manage}\n`,
+      htmlFooter: (manage, unsub) => `Та MongoList-д бүртгүүлсэн тул энэ захидлыг хүлээн авч байна. <a href="${h(manage)}" style="color:#64748b;">Сэдэв, давтамжаа өөрчлөх</a> · <a href="${h(unsub)}" style="color:#64748b;">Захиалгаа цуцлах</a>`,
       preheader: (n) => `ОУМХСН-ээс ${n} шинэ мэдээлэл`,
       subjectDigest: (n) => `ОУМХСН: ${n} шинэ мэдээлэл`,
       subjectInstant: (first) => `ОУМХСН: ${first ?? 'вэбсайтад шинэ зүйл'}`,
@@ -186,7 +186,7 @@ ${msg.message}
 }
 
 /**
- * Mongolist digest. sections: [{ topic, items: [{ title, meta?, snippet? }], more, url }]
+ * MongoList digest. sections: [{ topic, items: [{ title, meta?, snippet? }], more, url }]
  * `instant` = true uses the "new on the site" wording instead of "your digest".
  */
 export function digestMail({ firstName, sections, siteUrl, unsubscribeUrl, instant = false, lang }) {

@@ -1,4 +1,4 @@
-// One-click unsubscribe from Mongolist e-mails (RFC 8058): HMAC-signed token, no login.
+// One-click unsubscribe from MongoList e-mails (RFC 8058): HMAC-signed token, no login.
 // GET only shows a confirmation page (link scanners must not unsubscribe people); POST performs it.
 // The page speaks Mongolian when the link has &lang=mn (digest e-mails to Mongolian-language members add it).
 import { userIdFromUnsubscribeToken } from '../lib/crypto.js';
@@ -11,12 +11,12 @@ const T = {
     invalidBody: 'This unsubscribe link is not valid.',
     invalidJson: 'Invalid unsubscribe link.',
     confirmTitle: 'Unsubscribe',
-    confirmHeading: 'Unsubscribe from Mongolist',
+    confirmHeading: 'Unsubscribe from MongoList',
     confirmBody: 'You will stop receiving all IAML news, event, publication and discussion e-mails.',
     button: 'Unsubscribe',
     doneTitle: 'Unsubscribed',
     doneHeading: 'You are unsubscribed',
-    doneBody: 'You will no longer receive Mongolist e-mails. You can subscribe again at any time in your account.',
+    doneBody: 'You will no longer receive MongoList e-mails. You can subscribe again at any time in your account.',
     back: 'Back to the IAML website',
     suffix: 'IAML',
   },
@@ -25,12 +25,12 @@ const T = {
     invalidBody: 'Захиалгаа цуцлах энэ холбоос хүчингүй байна.',
     invalidJson: 'Захиалгаа цуцлах холбоос хүчингүй байна.',
     confirmTitle: 'Захиалгаа цуцлах',
-    confirmHeading: 'Mongolist-ийн захиалгаа цуцлах',
+    confirmHeading: 'MongoList-ийн захиалгаа цуцлах',
     confirmBody: 'Та ОУМХСН-ийн мэдээ, арга хэмжээ, нийтлэл, хэлэлцүүлгийн имэйл хүлээн авахаа зогсооно.',
     button: 'Захиалгаа цуцлах',
     doneTitle: 'Захиалга цуцлагдлаа',
     doneHeading: 'Та захиалгаа цуцаллаа',
-    doneBody: 'Та цаашид Mongolist-ийн имэйл хүлээн авахгүй. Хүссэн үедээ бүртгэлийн хэсэгтээ дахин захиалах боломжтой.',
+    doneBody: 'Та цаашид MongoList-ийн имэйл хүлээн авахгүй. Хүссэн үедээ бүртгэлийн хэсэгтээ дахин захиалах боломжтой.',
     back: 'ОУМХСН-ийн вэбсайт руу буцах',
     suffix: 'ОУМХСН',
   },

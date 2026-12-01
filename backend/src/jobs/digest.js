@@ -1,4 +1,4 @@
-// Mongolist digest engine. Each (user, topic) has a cursor `last_sent_at`; a run mails everything published in
+// MongoList digest engine. Each (user, topic) has a cursor `last_sent_at`; a run mails everything published in
 // (cursor, now − 30 s] to users whose schedule slot has passed, then advances the cursors — all in ONE transaction
 // together with the outbox inserts, so a crash can neither lose nor duplicate a digest.
 import { unsubscribeToken } from '../lib/crypto.js';

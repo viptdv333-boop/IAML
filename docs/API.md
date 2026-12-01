@@ -108,7 +108,7 @@ Body `{ "name": "…", "email": "…", "subject": "…"?, "message": "…", "sou
 (`reply-to` = sender). Rate limit: 5/hour/IP, 3/hour/e-mail.
 
 ### `GET /api/unsubscribe?t=<token>` / `POST /api/unsubscribe?t=<token>`
-One-click unsubscribe from a mailing-list e-mail (token is HMAC-signed, no login; exempt from the CSRF header rule). **GET only shows a confirmation page** (link scanners must not unsubscribe anyone); POST (RFC 8058 `List-Unsubscribe=One-Click`, `application/x-www-form-urlencoded`) switches off every Mongolist topic of that user and answers `200 {ok:true}` (or a small HTML page when the request accepts `text/html`, e.g. the confirmation form). Invalid token → `400`.
+One-click unsubscribe from a mailing-list e-mail (token is HMAC-signed, no login; exempt from the CSRF header rule). **GET only shows a confirmation page** (link scanners must not unsubscribe anyone); POST (RFC 8058 `List-Unsubscribe=One-Click`, `application/x-www-form-urlencoded`) switches off every MongoList topic of that user and answers `200 {ok:true}` (or a small HTML page when the request accepts `text/html`, e.g. the confirmation form). Invalid token → `400`.
 
 ---------------------------------------------------------------------------
 
@@ -146,7 +146,7 @@ The server re-encodes to a 256×256 WebP (strips EXIF). `DELETE /api/me/avatar` 
 ### `POST /api/me/password`  `{ "current_password", "new_password" }` → `204` (other sessions revoked)
 ### `DELETE /api/me`  `{ "password" }` → `204` — deletes the account; Discuss posts stay, shown as "Deleted user".
 
-### Mongolist subscriptions (login required)
+### MongoList subscriptions (login required)
 Topics: `news`, `events`, `publications`, `participants`, `discuss`. Frequencies: `instant`, `daily`, `weekly`.
 
 `GET /api/me/subscriptions` →
@@ -181,7 +181,7 @@ Replies are nested (`parent_id`, max depth 6). Plain text. Rate limits per user:
 ### `DELETE /api/discuss/threads/:id` / `DELETE /api/discuss/comments/:id` → `204` (own post or admin)
 ### `POST /api/discuss/reports`  `{ "target_type": "thread" | "comment", "target_id": 11, "reason"? (≤ 500) }` → `201 { "ok": true }` (idempotent per reporter+target)
 
-New Discuss threads feed the `discuss` Mongolist topic.
+New Discuss threads feed the `discuss` MongoList topic.
 
 ---------------------------------------------------------------------------
 
@@ -235,7 +235,7 @@ All items include `id`, `created_at`, `updated_at` unless stated. `*` = required
 * `GET /api/admin/stats` → `{ "users", "users_verified", "admins", "news", "events", "publications", "threads", "comments", "reports_open", "messages_unread", "mail_queued", "mail_failed", "subscribers" }`
 * `GET /api/admin/mail?status=queued|sent|failed|all&limit&offset` → `{ "items": [ { "id","to_email","subject","purpose","status","attempts","last_error","created_at","sent_at" } ], "total" }`; `POST /api/admin/mail/:id/retry` → `{ "ok": true }` (`409` when the message was already delivered, or when its body is gone — one-time-code mails are scrubbed after delivery/expiry)
 * `GET /api/admin/audit?limit=100&offset=0` → `{ "items": [ { "id","actor": {"id","name"} | null,"action","entity","entity_id","meta","created_at" } ], "total" }`
-* `POST /api/admin/jobs/digest` `{ "mode"?: "all" }` → `{ "ok": true, "emails_queued": n }` (runs the Mongolist digest job now; `mode: "all"` treats every enabled subscription as due regardless of its daily/weekly slot. Each run mails everything published in (cursor, now − 30 s] and moves the cursors to that window end, so the next scheduled digest only covers items published afterwards)
+* `POST /api/admin/jobs/digest` `{ "mode"?: "all" }` → `{ "ok": true, "emails_queued": n }` (runs the MongoList digest job now; `mode: "all"` treats every enabled subscription as due regardless of its daily/weekly slot. Each run mails everything published in (cursor, now − 30 s] and moves the cursors to that window end, so the next scheduled digest only covers items published afterwards)
 
 ---------------------------------------------------------------------------
 

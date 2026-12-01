@@ -74,7 +74,7 @@ describe('public API: ?lang=mn with fallback to English', () => {
     await seedBase(ctx.db);
     const c = client(ctx.app);
     const menu = (await c.get('/api/menu?lang=mn')).body.items;
-    assert.deepEqual(menu.map((m) => m.title), ['Бидний тухай', 'Мэдээ', 'Арга хэмжээ', 'Нийтлэлүүд', 'Оролцогчид', 'Mongolist', 'Хэлэлцүүлэг', 'Холбоо барих', 'Ашигтай холбоосууд']);
+    assert.deepEqual(menu.map((m) => m.title), ['Бидний тухай', 'Мэдээ', 'Арга хэмжээ', 'Нийтлэлүүд', 'Оролцогчид', 'MongoList', 'Хэлэлцүүлэг', 'Холбоо барих', 'Ашигтай холбоосууд']);
     assert.equal((await c.get('/api/menu')).body.items[1].title, 'News');
     const page = await ctx.db.one(`insert into pages (slug, title, body) values ('plain', 'Plain page', 'x') returning id`);
     await ctx.db.query(`insert into menu_items (key, title, href, sort_order, page_id) values ('page:plain', 'Plain page', 'page.html?slug=plain', 99, $1)`, [page.id]);
@@ -212,7 +212,7 @@ describe('accounts and e-mails in Mongolian', () => {
   });
 });
 
-describe('Mongolist digest and unsubscribe page', () => {
+describe('MongoList digest and unsubscribe page', () => {
   const NOW = new Date('2026-10-01T06:00:00Z');
   const subscribe = (user, topic) =>
     ctx.db.query(`insert into subscription_prefs (user_id, topic, enabled, frequency, last_sent_at) values ($1, $2, true, 'daily', '2026-09-30T05:30:00Z')`, [user.id, topic]);
@@ -258,10 +258,10 @@ describe('Mongolist digest and unsubscribe page', () => {
     const c = client(ctx.app);
     const en = await c.get(`/api/unsubscribe?t=${token}`);
     assert.match(en.text, /<html lang="en">/);
-    assert.match(en.text, /Unsubscribe from Mongolist/);
+    assert.match(en.text, /Unsubscribe from MongoList/);
     const mn = await c.get(`/api/unsubscribe?t=${token}&lang=mn`);
     assert.match(mn.text, /<html lang="mn">/);
-    assert.match(mn.text, /Mongolist-ийн захиалгаа цуцлах/);
+    assert.match(mn.text, /MongoList-ийн захиалгаа цуцлах/);
     assert.match(mn.text, /action="\/api\/unsubscribe\?t=[^"]+&amp;lang=mn"/);
     const done = await c.request('POST', `/api/unsubscribe?t=${token}&lang=mn`, { headers: { 'x-requested-with': null, accept: 'text/html' }, body: '' });
     assert.match(done.text, /Та захиалгаа цуцаллаа/);

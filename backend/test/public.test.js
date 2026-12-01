@@ -165,6 +165,11 @@ describe('static site serving (allow-list)', () => {
     assert.equal((await c.get('/admin.html')).headers['x-robots-tag'], 'noindex');
     assert.match(home.text, /rel="canonical" href="http:\/\/localhost:3000\/"/);
     assert.doesNotMatch(home.text, /github\.io/);
+    assert.match(home.text, /id="executive-board"/);
+    assert.match(home.text, /id="participants-list"/);
+    assert.doesNotMatch(home.text, /Scientific Committee|Editorial Board|Membership Committee|Governing Bodies/);
+    const participantsPage = await c.get('/participants.html');
+    assert.doesNotMatch(participantsPage.text, /id="participants-list"/);
     const sitemap = await c.get('/sitemap.xml');
     assert.match(sitemap.text, /<loc>http:\/\/localhost:3000\/<\/loc>/);
     assert.match(sitemap.text, /useful-links\.html/);

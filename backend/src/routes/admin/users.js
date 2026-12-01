@@ -1,4 +1,4 @@
-// Members, Mongolist subscribers (summary + CSV), and the contact inbox (docs/API.md §5).
+// Members, MongoList subscribers (summary + CSV), and the contact inbox (docs/API.md §5).
 import { unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { ValidationError, conflict, forbidden, notFound } from '../../errors.js';

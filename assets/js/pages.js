@@ -497,6 +497,7 @@
   }
 
   function initParticipants() {
+    wireContactForm(document.querySelector(".contact-admin form"), "participants");
     var mount = $("participants-list");
     if (!mount) return;
     withBackend(mount, function () {
@@ -505,7 +506,6 @@
         renderRoster(mount, res.positions || []);
       });
     }, function () { renderStaticParticipants(mount); });
-    wireContactForm(document.querySelector(".contact-admin form"), "participants");
   }
 
   /* ═══ Useful Links ═══ */

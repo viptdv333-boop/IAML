@@ -60,7 +60,7 @@ insert into menu_items (key, title, href, sort_order, is_core, title_mn) values
   ('events',       'Events',       'events.html',       3, true, 'Арга хэмжээ'),
   ('publications', 'Publications', 'publications.html', 4, true, 'Нийтлэлүүд'),
   ('participants', 'Participants', 'participants.html', 5, true, 'Оролцогчид'),
-  ('mongolist',    'Mongolist',    'mongolist.html',    6, true, 'Mongolist'),
+  ('mongolist',    'MongoList',    'mongolist.html',    6, true, 'MongoList'),
   ('discuss',      'Discuss',      'discuss.html',      7, true, 'Хэлэлцүүлэг'),
   ('contacts',     'Contacts',     'contacts.html',     8, true, 'Холбоо барих'),
   ('links',        'Useful Links', 'useful-links.html', 9, true, 'Ашигтай холбоосууд')

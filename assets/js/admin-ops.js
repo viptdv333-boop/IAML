@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════
    IAML admin — operations sections: Dashboard, Inbox, Discuss moderation,
-   Users, Mongolist, Mail queue, Audit log.   (docs/API.md §5)
+   Users, MongoList, Mail queue, Audit log.   (docs/API.md §5)
    ═══════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -71,7 +71,7 @@
         holder.appendChild(h("div", { class: "stat-grid" }, [
           statCard("Members", s.users | 0, A.fmt.n(s.users_verified | 0) + " verified", "#/users"),
           statCard("Administrators", s.admins | 0, null, "#/users"),
-          statCard("Mongolist subscribers", s.subscribers | 0, null, "#/mongolist"),
+          statCard("MongoList subscribers", s.subscribers | 0, null, "#/mongolist"),
           statCard("News items", s.news | 0, null, "#/news"),
           statCard("Events", s.events | 0, null, "#/events"),
           statCard("Publications", s.publications | 0, null, "#/publications"),
@@ -607,16 +607,16 @@
     }
   });
 
-  /* ═════════════════════════ Mongolist ═════════════════════════ */
+  /* ═════════════════════════ MongoList ═════════════════════════ */
   var TOPICS = [
     ["news", "News"], ["events", "Events"], ["publications", "Publications"], ["participants", "Participants"], ["discuss", "Discuss"]
   ];
 
   A.register("mongolist", {
-    label: "Mongolist", icon: "send", group: "Community", order: 120, title: "Mongolist",
+    label: "MongoList", icon: "send", group: "Community", order: 120, title: "MongoList",
     mount: function (root) {
       var dead = false;
-      root.appendChild(A.pageHead("Mongolist", "Members who subscribed to e-mail updates, and the digest e-mails sent to them."));
+      root.appendChild(A.pageHead("MongoList", "Members who subscribed to e-mail updates, and the digest e-mails sent to them."));
 
       /* subscribers */
       var panel = h("section", { class: "panel" });
@@ -668,7 +668,7 @@
       var result = h("div", { class: "banner banner--ok", role: "status", hidden: true });
       var btn = A.btn("Send digest now", { kind: "primary", icon: "send", onClick: function () {
         A.confirm({
-          title: "Send the Mongolist digest now?",
+          title: "Send the MongoList digest now?",
           message: "This immediately e-mails every subscriber who has new items since their last digest, ignoring their daily or weekly schedule. Items that were already sent are not repeated, and members with nothing new receive nothing.",
           detail: "The e-mails are added to the mail queue and cannot be recalled once they are sent.",
           confirmLabel: "Send digest now"

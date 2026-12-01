@@ -95,7 +95,7 @@ export function readToken(secret, token) {
   try { return Buffer.from(body, 'base64url').toString('utf8'); } catch { return null; }
 }
 
-/** Token embedded in Mongolist e-mails (List-Unsubscribe). */
+/** Token embedded in MongoList e-mails (List-Unsubscribe). */
 export const unsubscribeToken = (secret, userId) => signToken(secret, `unsub:${userId}`);
 
 /** → user id (uuid) or null when the token is forged / malformed. */

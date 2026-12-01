@@ -6,7 +6,7 @@ begin
   if not exists (select 1 from news) then
     insert into news (title, body, published_at) values
     ('Welcome to the new IAML website',
-     'The International Association for Mongolic Linguistics has launched its new website. Here you will find news of the association, announcements of conferences and workshops, new publications by our members, the roster of our officers and board, and the Discuss forum where members can ask questions and share expertise. Registered members can also subscribe to the Mongolist mailing list and choose which updates they would like to receive by e-mail and how often.',
+     'The International Association for Mongolic Linguistics has launched its new website. Here you will find news of the association, announcements of conferences and workshops, new publications by our members, the roster of our officers and board, and the Discuss forum where members can ask questions and share expertise. Registered members can also subscribe to the MongoList mailing list and choose which updates they would like to receive by e-mail and how often.',
      now() - interval '2 days'),
     ('Call for papers: the next IAML conference',
      'We invite scholars working on any aspect of Mongolic languages to submit abstracts for the next IAML conference. Topics include phonology, morphology, syntax, lexicography, language contact, dialectology, historical linguistics, sociolinguistics and the documentation of endangered varieties. Abstracts of up to 300 words should be sent through the Contacts page by the end of the submission period. Authors will be notified of the programme committee decision within six weeks.',
@@ -15,7 +15,7 @@ begin
      'A team of researchers has made a large annotated corpus of contemporary Khalkha Mongolian publicly available. The corpus combines written and spoken material and includes morphological annotation. It is intended as a resource for both theoretical and computational research. A short guide to the annotation scheme accompanies the release.',
      now() - interval '9 days'),
     ('Board meeting summary',
-     'The board met online to discuss the association''s plans for the coming year, including the membership roster, the organisation of the next conference and the development of the website. Minutes will be shared with members through Mongolist.',
+     'The board met online to discuss the association''s plans for the coming year, including the membership roster, the organisation of the next conference and the development of the website. Minutes will be shared with members through MongoList.',
      now() - interval '14 days'),
     ('Workshop on Mongolic historical phonology',
      'A two-day workshop dedicated to historical phonology of the Mongolic languages took place with participants from nine countries. Presentations covered Middle Mongol sources, reconstruction of vowel systems, and comparison with neighbouring language families.',

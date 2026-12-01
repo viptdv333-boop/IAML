@@ -190,7 +190,7 @@ describe('password and account deletion', () => {
   });
 });
 
-describe('Mongolist subscriptions', () => {
+describe('MongoList subscriptions', () => {
   test('GET before saving returns suggested defaults with configured=false and creates nothing', async () => {
     const u = await createUser(ctx.db);
     const c = await loginAs(ctx.app, u);

@@ -1,4 +1,4 @@
-// The logged-in member's own account: profile, avatar, password, deletion, Mongolist subscriptions (docs/API.md §3).
+// The logged-in member's own account: profile, avatar, password, deletion, MongoList subscriptions (docs/API.md §3).
 import { randomUUID } from 'node:crypto';
 import { mkdir, rename, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -142,7 +142,7 @@ export default async function meRoutes(app) {
     return reply.code(204).send();
   });
 
-  // ───────────── Mongolist subscriptions ─────────────
+  // ───────────── MongoList subscriptions ─────────────
   async function readSubscriptions(userId) {
     const rows = await db.many('select topic, enabled, frequency from subscription_prefs where user_id = $1', [userId]);
     const byTopic = new Map(rows.map((r) => [r.topic, r]));

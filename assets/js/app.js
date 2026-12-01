@@ -35,7 +35,7 @@
     { key: "events",       label: t("Events"),       href: "events.html" },
     { key: "publications", label: t("Publications"), href: "publications.html" },
     { key: "participants", label: t("Participants"), href: "participants.html" },
-    { key: "mongolist",    label: t("Mongolist"),    href: "mongolist.html" },
+    { key: "mongolist",    label: t("MongoList"),    href: "mongolist.html" },
     { key: "discuss",      label: t("Discuss"),      href: "discuss.html" },
     { key: "contacts",     label: t("Contacts"),     href: "contacts.html" },
     { key: "links",        label: t("Useful Links"), href: "useful-links.html" }

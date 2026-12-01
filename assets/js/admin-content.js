@@ -108,7 +108,7 @@
         validate: limits,
         toPayload: function (v) { return { title: v.title, body: v.body, title_mn: v.title_mn, body_mn: v.body_mn, published_at: v.published_at, is_published: v.is_published }; }
       });
-      return mount(root, "News", "Announcements shown on the News page and in the Mongolist digest. A publish time in the future schedules the item.", view);
+      return mount(root, "News", "Announcements shown on the News page and in the MongoList digest. A publish time in the future schedules the item.", view);
     }
   });
 
